@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from "express";
 import mysql from "mysql2";
 import cors from "cors";
@@ -20,16 +21,19 @@ app.use("/uploads", express.static("uploads"));
 
 // ----------------- MySQL Connection -----------------
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "moi",
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   charset: "utf8mb4",
 });
+ 
+
 
 db.connect((err) => {
   if (err) console.error("❌ MySQL connection failed:", err);
   else console.log("✅ MySQL connected successfully!");
+
 });
 
 app.post("/api/profile", upload.single("logo"), (req, res) => {
